@@ -1,0 +1,32 @@
+import psutil
+import pandas as pd
+import time
+from datetime import datetime
+
+records = []
+
+print("Starting Mac app monitoring... Press Ctrl+C to stop.")
+
+# List of system apps to ignore (you can expand later)
+ignore_apps = [
+    "kernel_task", "launchd", "logd", "UserEventAgent", "fseventsd",
+    "WindowServer", "kernelmanager", "launchservicesd"
+]
+
+try:
+    for _ in range(60):  # ~5 minutes, 60 loops
+        timestamp = datetime.now().isoformat()
+
+        for proc in psutil.process_iter(['name', 'cpu_percent', 'memory_percent']):
+            try:
+                # Skip ignored apps
+                if proc.info['name'] in ignore_apps:
+                    continue
+
+                # Get CPU and memory usage safely
+                cpu = proc.cpu_percent(interval=0.1)  # small interval for macOS
+                mem = proc.memory_percent()
+
+                records.append({
+                    "timestamp": timestamp,
+                  

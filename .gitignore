@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Mac
+.DS_Store
+
+# Data (do not commit logs)
+data/
+outputs/
+
+# Jupyter
+.ipynb_checkpoints/
