@@ -13,3 +13,4 @@ outputs/
 
 # Jupyter
 .ipynb_checkpoints/
+.env
